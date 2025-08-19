@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glowrics - Where Nature Meets Elegance</title>
+    <style>
+        /* --- 1. Global Styles & Color Palette --- */
+        :root {
+            --creamy-beige: #F5F5DC;
+            --charcoal-grey: #36454F;
+            --powder-blue: #B0E0E6;
+            --soft-lavender: #E6E6FA;
+            --muted-gold: #E1C16E;
+            --white: #FFFFFF;
+            --gradient: linear-gradient(90deg, var(--powder-blue), var(--soft-lavender));
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--creamy-beige);
+            color: var(--charcoal-grey);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; text-align: center; }
+        p { margin-bottom: 15px; }
+
+        /* --- 2. Header & Navigation --- */
+        .header {
+            background-color: rgba(245, 245, 220, 0.8); /* Slightly transparent beige */
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 15px;
+        }
+        
+        .logo img {
+            height: 50px;
+            width: auto;
+            max-width: 200px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--charcoal-grey);
+            font-family: 'Georgia', serif;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal-grey);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--muted-gold);
+        }
+        
+        .cart-icon {
+            font-size: 1.5rem; /* Placeholder for a real icon */
+        }
+
+        /* --- 3. Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--charcoal-grey);
+            background-image: url('banner.png'); /* Local banner image */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+           /* background-color: rgba(245, 245, 220, 0.5); Creamy overlay */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* .cta-button {
+            display: inline-block;
+            background: var(--gradient);
+            color: var(--white);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        } */
+
+        /* --- 4. General Sections --- */
+        .section {
+            padding: 80px 0;
+        }
+
+
+
+
+
+
+
+
+
+        /* --- 7. FAQ Section --- */
+        .faq-section {
+            background-color: var(--white);
+            padding: 80px 0;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: linear-gradient(145deg, var(--white), var(--creamy-beige));
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .faq-question {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 20px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: linear-gradient(90deg, var(--charcoal-grey), var(--muted-gold));
+        }
+        
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(45deg);
+        }
+        
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background-color: var(--white);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 25px;
+            max-height: 200px;
+        }
+        
+        .faq-answer p {
+            color: var(--charcoal-grey);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .faq-answer p:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* --- 8. Newsletter Section --- */
+        .newsletter {
+            background: var(--gradient);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .newsletter h2 {
+            color: var(--white);
+        }
+        
+        .newsletter-form {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .newsletter-form input {
+            padding: 15px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            width: 300px;
+        }
+        
+        .newsletter-form button {
+            border-radius: 0 50px 50px 0;
+            background-color: var(--charcoal-grey);
+            color: var(--white);
+        }
+
+        /* --- 8. Footer --- */
+        .footer {
+            background-color: var(--charcoal-grey);
+            color: var(--creamy-beige);
+            padding: 60px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-grid h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .footer-grid a, .footer-grid p {
+            color: var(--creamy-beige);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-grid a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* --- 9. Responsive Design --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            
+            .nav-links { display: none; } /* Simplification for mobile; a real site needs a hamburger menu */
+            
+            .logo img {
+                height: 40px; /* Slightly smaller on mobile */
+            }
+            
+            .logo-text {
+                font-size: 1.5rem; /* Smaller text on mobile */
+            }
+            
+
+            
+
+            
+            /* FAQ Mobile Responsiveness */
+            .faq-container {
+                padding: 0 15px;
+            }
+            
+            .faq-question {
+                padding: 18px 20px;
+                font-size: 1rem;
+            }
+            
+            .faq-answer {
+                padding: 0 20px;
+            }
+            
+            .faq-item.active .faq-answer {
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ======================= HEADER ======================= -->
+    <header class="header">
+        <nav class="container navbar">
+            <a href="glowrics.html" class="logo">
+                <img src="logo.png" alt="Glowrics Logo">
+                <span class="logo-text">Glowrics</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="glowrics.html">Home</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact-us.html">Contact Us</a></li>
+            </ul>
+            <a href="#" class="cart-icon">🛒</a> <!-- Using emoji as placeholder -->
+        </nav>
+    </header>
+
+    <main>
+        <!-- ======================= HERO SECTION ======================= -->
+        <section class="hero">
+            <!-- <div class="hero-content">
+                <a href="#" class="cta-button">Explore Our Serums</a>
+            </div> -->
+        </section>
+
+
+
+
+        
+
+
+
+
+        <!-- ======================= FAQ SECTION ======================= -->
+        <section class="section faq-section">
+            <div class="container">
+                <h2>Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What makes Glowrics serums different from other brands?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Glowrics serums are crafted with certified organic ingredients, sourced from the finest natural sources. We use advanced extraction methods to preserve the potency of active compounds while ensuring zero synthetic chemicals, parabens, or artificial fragrances. Our formulations are dermatologist-tested and designed to work with your skin's natural processes.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How long does it take to see results?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>While individual results may vary, most customers notice visible improvements within 2-4 weeks of consistent use. For optimal results, we recommend using our serums twice daily as part of your skincare routine. Remember, natural ingredients work with your skin's natural cycle, so patience and consistency are key.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Are your products suitable for sensitive skin?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! All Glowrics products are formulated with sensitive skin in mind. We use gentle, non-irritating ingredients and avoid common irritants like synthetic fragrances and harsh chemicals. However, we always recommend doing a patch test on a small area of skin before full application, especially if you have very sensitive skin.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What is your return and refund policy?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We stand behind the quality of our products with a 30-day satisfaction guarantee. If you're not completely satisfied with your purchase, you can return unused products within 30 days for a full refund or exchange. We also offer free shipping on returns to make the process as hassle-free as possible.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How should I store my serums?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Store your serums in a cool, dry place away from direct sunlight and heat. The bathroom is not ideal due to humidity. Keep the caps tightly closed and avoid exposing the products to extreme temperatures. When stored properly, our serums maintain their potency for the full duration indicated on the packaging.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Do you ship internationally?</span>
+                            <span class="faq-toggle">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Currently, we ship to most countries worldwide. Shipping times and costs vary by location. You can check shipping availability and costs during checkout by entering your shipping address.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= NEWSLETTER ======================= -->
+        <section class="section newsletter">
+            <div class="container">
+                <h2>Join The Glowrics Community</h2>
+                <p>Be the first to know about new products, exclusive offers, and skincare tips. Plus, get 10% off your first order.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address">
+                    <button type="submit" class="cta-button">Subscribe</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ======================= FOOTER ======================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- About Column -->
+                <div class="footer-col">
+                    <h4>Glowrics</h4>
+                    <p>Where nature meets elegance. Organic serums for radiant, healthy skin.</p>
+                </div>
+                <!-- Links Column -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="about-us.html">About Us</a>
+                    <a href="products.html">Products</a>
+                    <a href="contact-us.html">Contact Us</a>
+                </div>
+                <!-- Contact Column -->
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <p>Y Block, Round Comm. Market Sector Y DHA Phase 3 Lahore, 54792</p>
+                    <a href="mailto:glowrics@gmail.com">glowrics@gmail.com</a>
+                    <a href="tel:+923001234567">+92 300 1234567</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Glowrics. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================= FAQ JAVASCRIPT ======================= -->
+    <script>
+        // FAQ Accordion Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                const toggle = item.querySelector('.faq-toggle');
+                
+                question.addEventListener('click', function() {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Close all other FAQ items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    if (isActive) {
+                        item.classList.remove('active');
+                        toggle.textContent = '+';
+                    } else {
+                        item.classList.add('active');
+                        toggle.textContent = '×';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

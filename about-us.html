@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Glowrics</title>
+    <style>
+        /* --- 1. Global Styles & Color Palette --- */
+        :root {
+            --creamy-beige: #F5F5DC;
+            --charcoal-grey: #36454F;
+            --powder-blue: #B0E0E6;
+            --soft-lavender: #E6E6FA;
+            --muted-gold: #E1C16E;
+            --white: #FFFFFF;
+            --gradient: linear-gradient(90deg, var(--powder-blue), var(--soft-lavender));
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--creamy-beige);
+            color: var(--charcoal-grey);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; text-align: center; }
+        h3 { font-size: 2rem; }
+        p { margin-bottom: 15px; }
+
+        /* --- 2. Header & Navigation --- */
+        .header {
+            background-color: rgba(245, 245, 220, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 15px;
+        }
+        
+        .logo img {
+            height: 50px;
+            width: auto;
+            max-width: 200px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--charcoal-grey);
+            font-family: 'Georgia', serif;
+            margin-left: 15px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal-grey);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--muted-gold);
+        }
+        
+        .cart-icon {
+            font-size: 1.5rem;
+        }
+
+        /* --- 3. Page Header --- */
+        .page-header {
+            background: var(--gradient);
+            padding: 120px 0 80px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* --- 4. General Sections --- */
+        .section {
+            padding: 80px 0;
+        }
+
+        /* --- 5. Mission & Vision Section --- */
+        .mission-vision {
+            background-color: var(--white);
+        }
+        
+        .mission-vision-grid {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            margin-top: 50px;
+            justify-content: center;
+            align-items: stretch;
+        }
+        
+        .mission-card, .vision-card, .story-card {
+            background: linear-gradient(135deg, var(--creamy-beige), var(--white));
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+        }
+        
+        .mission-card::before, .vision-card::before, .story-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .mission-card:hover::before, .vision-card:hover::before, .story-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .mission-card:hover, .vision-card:hover, .story-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+
+        
+        .mission-card h2, .vision-card h2 {
+            color: var(--charcoal-grey);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .mission-card p, .vision-card p {
+            color: var(--charcoal-grey);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 0;
+            text-align: left;
+        }
+
+        /* --- 6. Story Section --- */
+        .story {
+            background-color: var(--creamy-beige);
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .story-content h2 {
+            color: var(--charcoal-grey);
+            margin-bottom: 30px;
+        }
+        
+        .story-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--charcoal-grey);
+            margin-bottom: 25px;
+        }
+
+        /* --- 7. Values Section --- */
+        .values {
+            background-color: var(--white);
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+        
+        .value-item {
+            text-align: center;
+            padding: 40px 30px;
+            background: linear-gradient(145deg, var(--white), var(--creamy-beige));
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .value-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .value-item .icon {
+            font-size: 3.5rem;
+            color: var(--muted-gold);
+            margin-bottom: 20px;
+        }
+        
+        .value-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--charcoal-grey);
+        }
+        
+        .value-item p {
+            color: var(--charcoal-grey);
+            opacity: 0.9;
+        }
+
+        /* --- 8. CTA Section --- */
+        .cta-section {
+            background: var(--gradient);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .cta-section h2 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--white);
+            color: var(--charcoal-grey);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- 9. Footer --- */
+        .footer {
+            background-color: var(--charcoal-grey);
+            color: var(--creamy-beige);
+            padding: 60px 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-grid h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .footer-grid a, .footer-grid p {
+            color: var(--creamy-beige);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-grid a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* --- 10. Responsive Design --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            h3 { font-size: 1.5rem; }
+            
+            .nav-links { display: none; }
+            
+            .logo img {
+                height: 40px;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .page-header {
+                padding: 100px 0 60px;
+            }
+            
+            .mission-vision-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .mission-vision-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .mission-card, .vision-card, .story-card {
+                padding: 40px 30px;
+                min-width: 100%;
+                max-width: 100%;
+            }
+            
+            .mission-card h2, .vision-card h2, .story-card h2 {
+                font-size: 2rem;
+            }
+            
+
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================= HEADER ======================= -->
+    <header class="header">
+        <nav class="container navbar">
+            <a href="glowrics.html" class="logo">
+                <img src="logo.png" alt="Glowrics Logo">
+                <span class="logo-text">Glowrics</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="glowrics.html">Home</a></li>
+                <li><a href="about-us.html">About Us</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="contact-us.html">Contact Us</a></li>
+            </ul>
+            <a href="#" class="cart-icon">🛒</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ======================= PAGE HEADER ======================= -->
+        <section class="page-header">
+            <div class="container">
+                <h1>About Glowrics</h1>
+                <p>Discover the story behind our commitment to natural beauty and sustainable skincare</p>
+            </div>
+        </section>
+
+        <!-- ======================= MISSION, VISION & STORY ======================= -->
+        <section class="section mission-vision">
+            <div class="container">
+                <div class="mission-vision-grid">
+                    <!-- Mission Card -->
+                    <div class="mission-card">
+                        <h2>Our Mission</h2>
+                        <p>To revolutionize the beauty industry by creating exceptional organic skincare products that nurture your skin naturally. We are committed to using only the finest botanical ingredients, sustainable practices, and ethical sourcing to deliver results you can see and feel.</p>
+                    </div>
+                    
+                    <!-- Vision Card -->
+                    <div class="vision-card">
+                        <h2>Our Vision</h2>
+                        <p>To become the world's most trusted organic skincare brand, inspiring a global community to embrace natural beauty while protecting our planet. We envision a future where every person can achieve healthy, radiant skin through the power of nature's wisdom.</p>
+                    </div>
+                    
+                    <!-- Story Card -->
+                    <div class="story-card">
+                        <h2>The Glowrics Story</h2>
+                        <p>Our journey started with a deep understanding of traditional botanical wisdom combined with modern scientific research. We discovered that nature provides everything our skin needs to thrive - from powerful antioxidants to gentle hydrating agents.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+        <!-- ======================= CTA SECTION ======================= -->
+        <section class="section cta-section">
+            <div class="container">
+                <h2>Join the Natural Beauty Revolution</h2>
+                <p>Experience the difference that truly organic, sustainable skincare can make for your skin and our planet.</p>
+                <a href="#" class="cta-button">Explore Our Products</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================= FOOTER ======================= -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- About Column -->
+                <div class="footer-col">
+                    <h4>Glowrics</h4>
+                    <p>Where nature meets elegance. Organic serums for radiant, healthy skin.</p>
+                </div>
+                <!-- Links Column -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <a href="glowrics.html">Home</a>
+                    <a href="about-us.html">About Us</a>
+                    <a href="products.html">Products</a>
+                    <a href="contact-us.html">Contact Us</a>
+                </div>
+                <!-- Contact Column -->
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <p>Y Block, Round Comm. Market Sector Y DHA Phase 3 Lahore, 54792</p>
+                    <a href="mailto:glowrics@gmail.com">glowrics@gmail.com</a>
+                    <a href="tel:+923001234567">+92 300 1234567</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Glowrics. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
